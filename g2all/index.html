@@ -1,95 +1,136 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
-<link rel="stylesheet" href="../style.css">
+    <title>Saad Mods - GoldHEN Exploit</title>
+    <style>
+        body {
+            margin: 0; padding: 0; height: 100vh; background-color: #000;
+            /* الصورة موجودة في المجلد الرئيسي، لذلك نستخدم ../img.jpg */
+            background-image: url('../img.jpg'); 
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            overflow: hidden; display: flex; justify-content: center; align-items: center;
+            font-family: 'Cairo', sans-serif;
+        }
+        /* إخفاء نصوص GamerHack القديمة */
+        h1, hr, br, #msgs { display: none !important; }
+        
+        #custom-msg {
+            display: none; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); background: rgba(10, 10, 15, 0.95);
+            color: #fff; padding: 20px 30px; border-radius: 12px;
+            border: 2px solid #ff0055; box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
+            text-align: center; z-index: 100; font-size: 20px; font-weight: bold;
+            direction: rtl; line-height: 1.6;
+        }
+        #loading-spinner {
+            display: none; position: absolute; bottom: 30px;
+            color: #00e5ff; font-weight: bold; font-size: 22px;
+            text-shadow: 0 0 10px #00e5ff;
+        }
+    </style>
 </head>
 <body>
-<script>
-var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = parseFloat(fwVersion);
+    <div id="custom-msg"></div>
+    <div id="loading-spinner">جاري تفعيل التهكير... يرجى الانتظار</div>
 
-function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-}
+    <script>
+        var uaFull = navigator.userAgent;
+        var isPS4 = uaFull.indexOf('PlayStation') !== -1 || uaFull.indexOf('PS4') !== -1;
+        
+        // استخراج الإصدار
+        var match = uaFull.match(/PlayStation\s*[45][\/\s]*([\d\.]+)/i);
+        var fwVersion = (match && match[1]) ? match[1] : "Unknown";
+        var fwNum = parseFloat(fwVersion);
 
-if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-    });
-} else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 9.60) {
-            window.location.replace("cache900.html");
-        } else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            window.location.replace("cachecss.html");
-        } else if (fwNum >= 11.50 && fwNum <= 14.02) {
-            window.location.replace("cacheslopkit.html");
+        function showError(message) {
+            var msgBox = document.getElementById('custom-msg');
+            msgBox.innerHTML = message;
+            msgBox.style.display = 'block';
+            document.getElementById('loading-spinner').style.display = 'none';
+        }
+
+        function onScriptError() {
+            showError("خطأ في تحميل ملفات التهكير!<br>تأكد من الاتصال بالإنترنت أو أعد المحاولة.");
+        }
+
+        if (!isPS4) {
+            // رسالة تظهر على الكمبيوتر
+            document.addEventListener("DOMContentLoaded", () => {
+                showError("أنت تستعرض من الكمبيوتر<br>يرجى الفتح من متصفح PS4");
+            });
         } else {
             document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+                document.getElementById('loading-spinner').style.display = 'block';
             });
+
+            // ==========================================
+            // نظام الكاش (Cache) - التفعيل الأول عبر الإنترنت
+            // ==========================================
+            if (window.applicationCache.status == '0') {
+                if (fwNum == 5.05 || fwNum == 5.07) {
+                    window.location.replace("cache505.html");
+                } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+                    window.location.replace("cache700.html");
+                } else if (fwNum >= 9.00 && fwNum <= 9.60) {
+                    window.location.replace("cache900.html");
+                } else if (fwNum >= 10.00 && fwNum <= 11.02) {
+                    window.location.replace("cachecss.html");
+                } else if (fwNum >= 11.50 && fwNum <= 14.02) {
+                    window.location.replace("cacheslopkit.html");
+                } else {
+                    showError('Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>');
+                }
+            } else {
+                // ==========================================
+                // إذا كان الكاش محملاً (أوفلاين)، قم بتشغيل التهكير
+                // ==========================================
+                if (fwNum == 5.05 || fwNum == 5.07) {
+                    var script = document.createElement('script');
+                    script.src = "505/exploit.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
+                }
+                else if (fwNum >= 7.00 && fwNum <= 8.52) {
+                    var script = document.createElement('script');
+                    script.type = 'module';
+                    script.src = "700/alert.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
+                }
+                else if (fwNum >= 9.00 && fwNum <= 9.60) {
+                    var script = document.createElement('script');
+                    script.type = 'module';
+                    script.src = "900/alert.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
+                }
+                else if (fwNum >= 10.00 && fwNum <= 11.02) {
+                    var script = document.createElement('script');
+                    script.src = "css/main.js";
+                    script.onerror = onScriptError;
+                    script.onload = function () { setTimeout(function () { doJb(); }, 500); };
+                    document.head.appendChild(script);
+                }
+                else if (fwNum == 11.50 || fwNum == 11.52) {
+                    var script = document.createElement('script');
+                    script.type = 'module';
+                    script.src = "slopkit/chain_lapse.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
+                }
+                else if (fwNum >= 12.00 && fwNum <= 14.02) {
+                    var script = document.createElement('script');
+                    script.type = 'module';
+                    script.src = "slopkit/jb.js";
+                    script.onerror = onScriptError;
+                    document.head.appendChild(script);
+                }
+                else {
+                    showError('إصدار غير مدعوم: <span style="color: red;">' + fwVersion + '</span>');
+                }
+            }
         }
-    } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 9.60) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "900/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            var script = document.createElement('script');
-            script.src = "css/main.js";
-            script.onerror = onScriptError;
-            script.onload = function () {
-                setTimeout(function () {
-                    doJb();
-                }, 500);
-            };
-            document.head.appendChild(script);
-        }
-        else if (fwNum == 11.50 || fwNum == 11.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/chain_lapse.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 12.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/jb.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-    }
-}
-</script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b18.14... Please Wait</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc</h1>
+    </script>
+    <h1 id="msgs"></h1>
 </body>
 </html>
