@@ -4,61 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#060908">
-  <title>TEaG3 | الهوية البصرية</title>
+  <meta name="description" content="معاينة الهوية البصرية المستقلة لمنصة TEaG3.">
+  <title>TEaG3 | الهوية التقنية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg:#060908; --surface:rgba(10,15,13,.88); --surface-2:rgba(255,255,255,.035);
-      --green:#76ff03; --gold:#f5b942; --red:#ff6b6b; --text:#f4f7f5;
-      --muted:#98a8a0; --line:rgba(118,255,3,.35); --glow:rgba(118,255,3,.14);
+      --bg:#060908; --surface:#0b120f; --surface-2:#101a15;
+      --green:#76ff03; --gold:#f5b942; --text:#f4f7f5; --muted:#98a8a0;
+      --line:rgba(118,255,3,.25); --glow:rgba(118,255,3,.11);
     }
     *{box-sizing:border-box}
-    body{margin:0;min-height:100svh;padding:28px 18px;display:grid;place-items:center;
-      color:var(--text);font-family:'Cairo',sans-serif;text-align:center;
-      background:radial-gradient(ellipse at 50% 5%,rgba(118,255,3,.09),transparent 42%),
-      linear-gradient(145deg,#050706,#0a120e 55%,#070a09); }
-    main{width:min(100%,760px)}
-    .brand{font-size:clamp(20px,4vw,28px);font-weight:900;letter-spacing:2px}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100svh;color:var(--text);font-family:'Cairo',sans-serif;
+      background:radial-gradient(ellipse at 50% -12%,rgba(118,255,3,.12),transparent 44%),
+      linear-gradient(145deg,#050706,#0a120e 55%,#070a09)}
+    .shell{width:min(100% - 36px,1040px);margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{font-size:25px;font-weight:900;letter-spacing:1px;direction:ltr}
     .brand b{color:var(--green)}
-    .eyebrow{margin:32px 0 8px;color:var(--gold);font-weight:800;letter-spacing:1px}
-    h1{font-size:clamp(38px,9vw,76px);line-height:1.12;margin:0;font-weight:900}
-    .lead{color:var(--muted);font-size:clamp(14px,2.5vw,18px);margin:16px auto 26px;max-width:560px}
-    .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;
-      padding:clamp(20px,5vw,34px);box-shadow:0 18px 55px #0009,inset 0 0 30px var(--glow)}
-    .status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:99px;
-      color:var(--gold);background:rgba(245,185,66,.08);border:1px solid rgba(245,185,66,.35);
-      font-size:13px;font-weight:800}
-    .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
-    .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
-    .tile{padding:18px 12px;border-radius:15px;background:var(--surface-2);border:1px solid #ffffff12}
-    .tile strong{display:block;font-size:20px;color:var(--green)}
-    .tile span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-    .notice{margin:22px 0 0;padding:13px 15px;border-radius:12px;background:rgba(255,107,107,.07);
-      border:1px solid rgba(255,107,107,.25);color:#ffd1d1;font-size:13px}
-    footer{margin-top:22px;color:var(--muted);font-size:12px}
-    @media(max-width:420px){body{padding:20px 14px}.tiles{gap:8px}.tile{padding:14px 8px}}
+    .tag{color:var(--muted);font-size:12px;border:1px solid #ffffff20;border-radius:99px;padding:7px 12px}
+    main{padding:clamp(54px,9vw,100px) 0 56px;text-align:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.4px}
+    .eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(40px,8vw,82px);line-height:1.15;margin:18px 0 14px;font-weight:900;letter-spacing:-1.5px}
+    h1 span{color:var(--green);text-shadow:0 0 28px var(--glow)}
+    .lead{max-width:660px;margin:0 auto;color:var(--muted);font-size:clamp(15px,2.3vw,18px);line-height:2}
+    .showcase{margin:42px auto 0;padding:clamp(22px,5vw,42px);max-width:820px;text-align:right;
+      background:linear-gradient(145deg,rgba(14,23,18,.96),rgba(8,13,10,.96));
+      border:1px solid var(--line);border-radius:26px;
+      box-shadow:0 24px 70px #0008,inset 0 0 42px var(--glow)}
+    .showcase-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .showcase-title{font-size:18px;font-weight:800}
+    .status{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:12px;font-weight:800;
+      background:#f5b94212;border:1px solid #f5b94240;border-radius:99px;padding:7px 12px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+    .item{min-height:126px;padding:19px 16px;border-radius:17px;background:var(--surface-2);border:1px solid #ffffff12}
+    .item strong{display:block;font-size:16px;color:var(--green);margin-bottom:7px}
+    .item p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+    .palette{display:flex;gap:10px;align-items:center;margin-top:26px;flex-wrap:wrap}
+    .swatch{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+    .swatch i{width:18px;height:18px;border-radius:6px;border:1px solid #ffffff30;background:var(--swatch)}
+    .notice{margin:20px 0 0;padding:12px 14px;border-radius:12px;background:#ffffff08;
+      border:1px solid #ffffff15;color:#c3cec8;font-size:12px;line-height:1.9}
+    footer{padding:20px 0 28px;border-top:1px solid #ffffff12;color:var(--muted);font-size:11px;
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.item{min-height:auto}.showcase{border-radius:20px}.tag{font-size:10px}}
+    @media(prefers-reduced-motion:no-preference){.showcase{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
   </style>
 </head>
 <body>
-  <main>
-    <div class="brand">TEa<b>G3</b></div>
-    <p class="eyebrow">منصة TEaG3</p>
-    <h1>هوية تقنية موحّدة</h1>
-    <p class="lead">واجهة عرض مستقلة للهوية البصرية، بألوان الأخضر التقني والذهبي وخلفية داكنة، مع دعم كامل لاتجاه العربية والشاشات الصغيرة.</p>
-    <section class="panel" aria-label="معاينة الهوية">
-      <span class="status"><i class="dot"></i> معاينة بصرية مستقلة</span>
-      <div class="tiles">
-        <div class="tile"><strong>TEaG3</strong><span>الهوية الرئيسية</span></div>
-        <div class="tile"><strong>RTL</strong><span>واجهة عربية</span></div>
-        <div class="tile"><strong>#76FF03</strong><span>الأخضر التقني</span></div>
-        <div class="tile"><strong>#F5B942</strong><span>الذهبي المميز</span></div>
-      </div>
-      <p class="notice">هذه صفحة معاينة تصميمية فقط؛ لا تفحص الجهاز ولا تشغّل أو تحمّل أي ملفات.</p>
-    </section>
-    <footer>TEaG3 · Visual identity preview</footer>
-  </main>
+  <div class="shell">
+    <header>
+      <div class="brand" aria-label="TEaG3">TEa<b>G3</b></div>
+      <span class="tag">الهوية البصرية الرسمية</span>
+    </header>
+    <main>
+      <div class="eyebrow">تصميم موحّد · تجربة عربية</div>
+      <h1>تقنية أوضح.<br><span>هوية TEaG3.</span></h1>
+      <p class="lead">واجهة تعريفية مستقلة تجمع الطابع التقني الداكن مع الأخضر الحيوي والذهبي، وتضع المحتوى العربي في مقدمة التجربة على مختلف أحجام الشاشات.</p>
+      <section class="showcase" aria-label="مواصفات الهوية">
+        <div class="showcase-head">
+          <div class="showcase-title">ملامح النظام البصري</div>
+          <span class="status"><i class="dot" aria-hidden="true"></i> معاينة تصميمية</span>
+        </div>
+        <div class="grid">
+          <article class="item"><strong>واجهة عربية أولاً</strong><p>اتجاه RTL وتدرّج واضح للعناوين والنصوص.</p></article>
+          <article class="item"><strong>هوية تقنية</strong><p>تباين محسوب ومساحات داكنة ولمسات مضيئة.</p></article>
+          <article class="item"><strong>تصميم متجاوب</strong><p>تخطيط مرن للهواتف والأجهزة اللوحية والحواسيب.</p></article>
+        </div>
+        <div class="palette" aria-label="لوحة الألوان">
+          <span class="swatch"><i style="--swatch:#76ff03"></i> الأخضر · #76FF03</span>
+          <span class="swatch"><i style="--swatch:#f5b942"></i> الذهبي · #F5B942</span>
+          <span class="swatch"><i style="--swatch:#060908"></i> الخلفية · #060908</span>
+        </div>
+        <p class="notice">هذه صفحة عرض بصري فقط؛ لا تتصل بالأجهزة، ولا تفحص إصدارات النظام، ولا تشغّل أو تحمّل ملفات تنفيذية.</p>
+      </section>
+    </main>
+    <footer><span>TEaG3 · Visual identity</span><span>© 2026 TEaG3</span></footer>
+  </div>
 </body>
 </html>
