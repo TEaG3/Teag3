@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060908">
+  <title>TEaG3 | الهوية البصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#060908; --surface:rgba(10,15,13,.88); --surface-2:rgba(255,255,255,.035);
+      --green:#76ff03; --gold:#f5b942; --red:#ff6b6b; --text:#f4f7f5;
+      --muted:#98a8a0; --line:rgba(118,255,3,.35); --glow:rgba(118,255,3,.14);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;padding:28px 18px;display:grid;place-items:center;
+      color:var(--text);font-family:'Cairo',sans-serif;text-align:center;
+      background:radial-gradient(ellipse at 50% 5%,rgba(118,255,3,.09),transparent 42%),
+      linear-gradient(145deg,#050706,#0a120e 55%,#070a09); }
+    main{width:min(100%,760px)}
+    .brand{font-size:clamp(20px,4vw,28px);font-weight:900;letter-spacing:2px}
+    .brand b{color:var(--green)}
+    .eyebrow{margin:32px 0 8px;color:var(--gold);font-weight:800;letter-spacing:1px}
+    h1{font-size:clamp(38px,9vw,76px);line-height:1.12;margin:0;font-weight:900}
+    .lead{color:var(--muted);font-size:clamp(14px,2.5vw,18px);margin:16px auto 26px;max-width:560px}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;
+      padding:clamp(20px,5vw,34px);box-shadow:0 18px 55px #0009,inset 0 0 30px var(--glow)}
+    .status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:99px;
+      color:var(--gold);background:rgba(245,185,66,.08);border:1px solid rgba(245,185,66,.35);
+      font-size:13px;font-weight:800}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+    .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+    .tile{padding:18px 12px;border-radius:15px;background:var(--surface-2);border:1px solid #ffffff12}
+    .tile strong{display:block;font-size:20px;color:var(--green)}
+    .tile span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+    .notice{margin:22px 0 0;padding:13px 15px;border-radius:12px;background:rgba(255,107,107,.07);
+      border:1px solid rgba(255,107,107,.25);color:#ffd1d1;font-size:13px}
+    footer{margin-top:22px;color:var(--muted);font-size:12px}
+    @media(max-width:420px){body{padding:20px 14px}.tiles{gap:8px}.tile{padding:14px 8px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">TEa<b>G3</b></div>
+    <p class="eyebrow">منصة TEaG3</p>
+    <h1>هوية تقنية موحّدة</h1>
+    <p class="lead">واجهة عرض مستقلة للهوية البصرية، بألوان الأخضر التقني والذهبي وخلفية داكنة، مع دعم كامل لاتجاه العربية والشاشات الصغيرة.</p>
+    <section class="panel" aria-label="معاينة الهوية">
+      <span class="status"><i class="dot"></i> معاينة بصرية مستقلة</span>
+      <div class="tiles">
+        <div class="tile"><strong>TEaG3</strong><span>الهوية الرئيسية</span></div>
+        <div class="tile"><strong>RTL</strong><span>واجهة عربية</span></div>
+        <div class="tile"><strong>#76FF03</strong><span>الأخضر التقني</span></div>
+        <div class="tile"><strong>#F5B942</strong><span>الذهبي المميز</span></div>
+      </div>
+      <p class="notice">هذه صفحة معاينة تصميمية فقط؛ لا تفحص الجهاز ولا تشغّل أو تحمّل أي ملفات.</p>
+    </section>
+    <footer>TEaG3 · Visual identity preview</footer>
+  </main>
+</body>
+</html>
