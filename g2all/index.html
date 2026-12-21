@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Saad Mods - GoldHEN Exploit</title>
+    <title>TEaG3 - PS4 Activation</title>
     <style>
         body {
             margin: 0; padding: 0; height: 100vh; background-color: #000;
@@ -67,6 +67,9 @@
             // نظام الكاش (Cache) - التفعيل الأول عبر الإنترنت
             // ==========================================
             if (window.applicationCache.status == '0') {
+                if (fwNum === 14.04) {
+                    window.location.replace("1404/?payload=goldhen");
+                } else
                 if (fwNum == 5.05 || fwNum == 5.07) {
                     window.location.replace("cache505.html");
                 } else if (fwNum >= 7.00 && fwNum <= 8.52) {
@@ -80,6 +83,8 @@
                 } else {
                     showError('Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>');
                 }
+            } else if (fwNum === 14.04) {
+                window.location.replace("1404/?payload=goldhen");
             } else {
                 // ==========================================
                 // إذا كان الكاش محملاً (أوفلاين)، قم بتشغيل التهكير
